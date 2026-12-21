@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Bridge Labs</title>
+<link rel="canonical" href="https://littlebridgelabs.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://littlebridgelabs.com/">
+<meta property="og:title" content="Little Bridge Labs">
+<meta property="og:description" content="Nothing exists alone. We build the small bridges between businesses and the people they serve. Our first is Slotwise.">
+<meta name="theme-color" content="#040b20">
+<meta name="description" content="Little Bridge Labs builds the small bridges between businesses and the people they serve. Our first is Slotwise.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23061433'/%3E%3Cpath d='M12 42 Q32 14 52 42' fill='none' stroke='%237fd3ff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='42' r='6' fill='%23eaf6ff'/%3E%3Ccircle cx='52' cy='42' r='6' fill='%23eaf6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#040b20;--deep:#061433;--ink:#eef7ff;--soft:#a8c2de;--sky:#7fd3ff;--line:rgba(127,211,255,.22);--head:"Fraunces",Georgia,serif;--body:"Plus Jakarta Sans",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:radial-gradient(120% 80% at 70% 10%,#0b2150 0,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
+header,main,footer{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(4vw,16px);background:linear-gradient(var(--bg),rgba(4,11,32,0))}
+.mark{display:flex;align-items:center;gap:10px;font:500 18px/1 var(--head);text-decoration:none;white-space:nowrap}
+.mark svg{width:34px;height:22px;flex:none}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-size:15px;font-weight:600;text-decoration:none;padding:11px 14px;border-radius:999px;color:var(--soft)}
+nav a:hover{color:var(--ink);background:rgba(127,211,255,.1)}
+nav a.go{color:var(--bg);background:var(--sky)}
+nav a.go:hover{background:#b5e6ff;color:var(--bg)}
+section{min-height:100svh;display:grid;align-items:center;padding:96px max(5vw,16px) 64px}
+.txt{max-width:30rem;text-shadow:0 1px 18px var(--bg),0 0 4px var(--bg)}
+h1,h2{font-family:var(--head);font-weight:300;line-height:1.05;margin:0 0 .45em;letter-spacing:-.015em}
+h1{font-size:clamp(46px,7.2vw,92px);max-width:8ch}
+h2{font-size:clamp(34px,4.4vw,52px)}
+p{margin:0 0 1em;color:var(--soft)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#cfe2f5}
+.hint{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--sky);margin-top:.6em}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 6px rgba(127,211,255,.18)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--sky)}
+.btn.main{background:var(--sky);color:var(--bg)}
+.btn.main:hover{background:#b5e6ff}
+.btn:not(.main):hover{background:rgba(127,211,255,.12)}
+#believe{align-items:end}
+.beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:2.2em;max-width:1240px}
+.beliefs div{border-top:1px solid var(--line);padding-top:18px;background:linear-gradient(rgba(4,11,32,.75),rgba(4,11,32,.35));padding-inline:2px}
+.beliefs h3{font:500 clamp(22px,2.2vw,28px)/1.15 var(--head);margin:0 0 .5em}
+.beliefs p{font-size:16px;margin:0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px max(5vw,16px) 36px;border-top:1px solid var(--line);background:rgba(4,11,32,.88);color:var(--soft);font-size:15px}
+footer a{color:var(--ink)}
+@media (min-width:801px){section:not(#believe) .txt{margin-right:auto}}
+@media (max-width:800px){
+  section{align-items:end;padding-bottom:40px}
+  .txt{background:linear-gradient(rgba(4,11,32,0),rgba(4,11,32,.86) 18%);padding:28px 4px 4px;margin:0 -4px}
+  #top .txt{background:none}
+  .beliefs{grid-template-columns:minmax(0,1fr)}
+  nav a:not(.go){display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+  <a class="mark" href="#top" aria-label="Little Bridge Labs, back to top"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M5 17 Q17 1 29 17" fill="none" stroke="#7fd3ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="5" cy="17" r="4" fill="#eef7ff"/><circle cx="29" cy="17" r="4" fill="#eef7ff"/></svg>Little Bridge Labs</a>
+  <nav aria-label="Main"><a href="#idea">The idea</a><a href="#believe">What we believe</a><a class="go" href="#slotwise">Slotwise</a></nav>
+</header>
+<main>
+  <section id="top" data-state="alone">
+    <div class="txt">
+      <h1>Nothing exists alone.</h1>
+      <p class="lead">A shop exists because people walk through its door. People come back because someone remembers them. Little Bridge Labs builds the small bridges in between.</p>
+      <span class="hint" id="hint"><i></i>Move across the dark. Whatever you reach lights up.</span>
+    </div>
+  </section>
+  <section id="idea" data-state="shores">
+    <div class="txt">
+      <h2>Two shores.</h2>
+      <p>On one side, the people who make things happen: the barber, the stylist, the shop owner. On the other, the people they serve. On its own, each is only half the story.</p>
+    </div>
+  </section>
+  <section data-state="threads">
+    <div class="txt">
+      <h2>Every booking is a thread.</h2>
+      <p>A reminder sent on time. A favourite chair kept free. A thank-you after the visit. Small, ordinary moments, and each one ties the two shores a little closer.</p>
+    </div>
+  </section>
+  <section data-state="bridge">
+    <div class="txt">
+      <h2>Enough threads become a bridge.</h2>
+      <p>That is the whole idea behind Little Bridge Labs: software that quietly holds those threads, so the people on both sides can get on with being people.</p>
+    </div>
+  </section>
+  <section id="slotwise" data-state="word">
+    <div class="txt">
+      <h2>Our first bridge is Slotwise.</h2>
+      <p>Online booking, reminders on WhatsApp and SMS, and a client book for barbershops and salons in Sri Lanka. Priced in rupees, and you can start free.</p>
+      <div class="ctas">
+        <a class="btn main" href="https://slotwise.littlebridgelabs.com">Visit Slotwise</a>
+        <a class="btn" href="https://wa.me/94774849101?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20Slotwise%20for%20my%20shop.">Book a demo on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  <section id="believe" data-state="together">
+    <div>
+      <div class="txt"><h2>Everything we make starts from one belief.</h2><p>The points from the top of this page never moved. They were always there. Now they're connected.</p></div>
+      <div class="beliefs">
+        <div><h3>Connection is the product.</h3><p>Features come and go. What lasts is the client who comes back, and the person who remembered them.</p></div>
+        <div><h3>Small, built well.</h3><p>A little bridge that opens this month carries more people than a grand one that never opens.</p></div>
+        <div><h3>Technology should step aside.</h3><p>The best tools disappear, leaving more time for the haircut, the conversation and the people.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Little Bridge Labs · Made in Sri Lanka · © 2026</span>
+  <span>WhatsApp <a href="https://wa.me/94774849101">+94 77 484 9101</a></span>
+</footer>
+<script>
+{
+  const cv = document.getElementById("c"), cx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (matchMedia("(pointer: coarse)").matches) document.getElementById("hint").lastChild.textContent = "Touch and drag. Whatever you reach lights up.";
+  let W = 0, H = 0, dpr = 1, N = 0, box, word = [], state = "alone", t0 = performance.now();
+  let X, Y, VX, VY, TX, TY, U, V, Q, R1, R2, L;
+  const ptr = { x: -9999, y: -9999, on: false };
+  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+
+  function alloc(n) {
+    N = n;
+    [X, Y, VX, VY, TX, TY, U, V, Q, R1, R2, L] = Array.from({ length: 12 }, () => new Float32Array(n));
+    for (let i = 0; i < n; i++) { U[i] = rnd(); V[i] = rnd(); Q[i] = rnd(); R1[i] = rnd(); R2[i] = rnd(); X[i] = R1[i] * W; Y[i] = R2[i] * H; }
+  }
+
+  function layout() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    box = W > 800 ? { x: W * 0.42, y: H * 0.14, w: W * 0.54, h: H * 0.72 } : { x: W * 0.05, y: H * 0.1, w: W * 0.9, h: H * 0.42 };
+    const n = Math.round(Math.min(1100, Math.max(360, W * H / 1100)));
+    if (n !== N) alloc(n);
+    sampleWord();
+  }
+
+  function sampleWord() {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    const w = Math.ceil(box.w), h = Math.ceil(box.h);
+    c.width = w; c.height = h;
+    let fs = h * 0.5;
+    g.font = `600 ${fs}px Fraunces, Georgia, serif`;
+    fs *= Math.min(1, (w * 0.92) / g.measureText("Slotwise").width);
+    g.font = `600 ${fs}px Fraunces, Georgia, serif`;
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    g.fillText("Slotwise", w / 2, h / 2);
+    const d = g.getImageData(0, 0, w, h).data, pts = [];
+    for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y * w + x) * 4 + 3] > 128) pts.push([box.x + x, box.y + y]);
+    word = [];
+    if (!pts.length) return;
+    for (let i = 0; i < N; i++) word.push(pts[Math.floor((i * 2654435761 % 4294967296) / 4294967296 * pts.length)]);
+  }
+
+  // Where each point wants to be, for each chapter of the story.
+  function target(i, now) {
+    const b = box, u = U[i], v = V[i], q = Q[i];
+    const lc = [b.x + b.w * 0.17, b.y + b.h * 0.52], rc = [b.x + b.w * 0.83, b.y + b.h * 0.48];
+    const rr = Math.min(b.w * 0.15, b.h * 0.32);
+    const shore = (c, s) => { const a = v * 6.2832, r = rr * Math.sqrt(q) * s; return [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r * 1.1]; };
+    const drift = still ? 0 : 1;
+    const wob = (a) => [Math.sin(now * 0.0004 + u * 40) * a * drift, Math.cos(now * 0.00035 + v * 40) * a * drift];
+    let p;
+    if (state === "alone" || state === "together") {
+      const w = wob(state === "alone" ? 14 : 6);
+      p = [R1[i] * W + w[0], R2[i] * H + w[1]];
+    } else if (state === "shores") {
+      p = shore(u < 0.5 ? lc : rc, u < 0.5 ? 1 : 0.85);
+      const w = wob(3); p[0] += w[0]; p[1] += w[1];
+    } else if (state === "threads") {
+      if (u < 0.32) p = shore(u < 0.16 ? lc : rc, 0.8);
+      else {
+        const K = 7, k = i % K, off = (k - (K - 1) / 2) * b.h * 0.11;
+        const s = still ? v : (v + now * 0.00005 * (1 + (k % 3) * 0.35)) % 1;
+        const mx = (lc[0] + rc[0]) / 2, my = (lc[1] + rc[1]) / 2 + off * 1.6;
+        const a = (1 - s) ** 2, m = 2 * (1 - s) * s, c = s * s;
+        p = [a * lc[0] + m * mx + c * rc[0], a * lc[1] + m * my + c * rc[1] + (q - 0.5) * 7];
+      }
+    } else if (state === "bridge") {
+      // An arch bridge: a straight deck, an arch beneath it, columns between, banks at each end.
+      const x0 = b.x + b.w * 0.04, x1 = b.x + b.w * 0.96, deck = b.y + b.h * 0.36, base = b.y + b.h * 0.86;
+      const a0 = x0 + b.w * 0.14, a1 = x1 - b.w * 0.14, arch = (s) => base - (base - deck - 10) * Math.sqrt(Math.sin(Math.PI * s));
+      if (u < 0.34) p = [x0 + (x1 - x0) * v, deck + (q - 0.5) * 3];
+      else if (u < 0.68) p = [a0 + (a1 - a0) * v, arch(v)];
+      else if (u < 0.88) {
+        const n = 11, k = 1 + Math.floor(v * n), s = k / (n + 1), y1 = arch(s);
+        p = [a0 + (a1 - a0) * s, deck + (y1 - deck) * q];
+      } else {
+        const left = q < 0.5, s = v;
+        p = [(left ? a0 : a1) + (left ? -1 : 1) * (q * 2 % 1) * b.w * 0.012, deck + (base - deck) * s];
+      }
+      const w = wob(1.5); p[0] += w[0]; p[1] += w[1];
+    } else {
+      p = word[i] ? [word[i][0], word[i][1]] : [R1[i] * W, R2[i] * H];
+      const w = wob(0.8); p[0] += w[0]; p[1] += w[1];
+    }
+    TX[i] = p[0]; TY[i] = p[1];
+  }
+
+  const RADIUS = { alone: 0, shores: 24, threads: 22, bridge: 15, word: 9, together: 0 };
+  let head = new Int32Array(1), next = new Int32Array(1);
+  const levels = Array.from({ length: 11 }, (_, k) => `rgba(${Math.round(127 + 128 * k / 14)},${Math.round(211 + 44 * k / 14)},255,${(0.36 + 0.64 * k / 10).toFixed(2)})`);
+
+  function frame(now) {
+    const ease = still ? 1 : 0.012, damp = still ? 0 : 0.86;
+    for (let i = 0; i < N; i++) {
+      target(i, now);
+      if (still) { X[i] = TX[i]; Y[i] = TY[i]; continue; }
+      VX[i] = (VX[i] + (TX[i] - X[i]) * ease) * damp;
+      VY[i] = (VY[i] + (TY[i] - Y[i]) * ease) * damp;
+      if (ptr.on && state === "alone") {
+        const dx = ptr.x - X[i], dy = ptr.y - Y[i], d2 = dx * dx + dy * dy;
+        if (d2 < 32000) { VX[i] += dx * 0.0016; VY[i] += dy * 0.0016; }
+      }
+      X[i] += VX[i]; Y[i] += VY[i];
+    }
+    // "Together": the same scattered points, now each linked to its nearest neighbours.
+    let r = state === "together" ? Math.sqrt(W * H / N) * 1.55 : RADIUS[state];
+    cx.clearRect(0, 0, W, H);
+    L.fill(0);
+    const paths = [new Path2D(), new Path2D(), new Path2D()];
+    if (r > 0) {
+      const cols = Math.ceil(W / r) + 2, rows = Math.ceil(H / r) + 2;
+      if (head.length < cols * rows) head = new Int32Array(cols * rows);
+      if (next.length < N) next = new Int32Array(N);
+      head.fill(-1, 0, cols * rows);
+      const cell = (x, y) => (Math.min(rows - 1, Math.max(0, Math.floor(y / r) + 1)) * cols) + Math.min(cols - 1, Math.max(0, Math.floor(x / r) + 1));
+      for (let i = 0; i < N; i++) { const c = cell(X[i], Y[i]); next[i] = head[c]; head[c] = i; }
+      const r2 = r * r;
+      for (let i = 0; i < N; i++) {
+        const cxI = Math.min(cols - 1, Math.max(0, Math.floor(X[i] / r) + 1)), cyI = Math.min(rows - 1, Math.max(0, Math.floor(Y[i] / r) + 1));
+        for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+          const cc = cyI + oy, cc2 = cxI + ox;
+          if (cc < 0 || cc >= rows || cc2 < 0 || cc2 >= cols) continue;
+          for (let j = head[cc * cols + cc2]; j !== -1; j = next[j]) {
+            if (j <= i) continue;
+            const dx = X[j] - X[i], dy = Y[j] - Y[i], d2 = dx * dx + dy * dy;
+            if (d2 > r2 || L[i] > 5 || L[j] > 5) continue;
+            L[i]++; L[j]++;
+            const p = paths[Math.min(2, Math.floor((d2 / r2) * 3))];
+            p.moveTo(X[i], Y[i]); p.lineTo(X[j], Y[j]);
+          }
+        }
+      }
+    }
+    // The visitor is a point too: whatever they reach connects to them.
+    const PR = Math.min(170, Math.max(110, W * 0.12));
+    if (ptr.on) {
+      for (let i = 0; i < N; i++) {
+        const dx = X[i] - ptr.x, dy = Y[i] - ptr.y, d2 = dx * dx + dy * dy;
+        if (d2 < PR * PR) { const k = d2 / (PR * PR); L[i] += (1 - k) * 6; const p = paths[Math.min(2, Math.floor(k * 3))]; p.moveTo(ptr.x, ptr.y); p.lineTo(X[i], Y[i]); }
+      }
+    }
+    cx.lineWidth = 1;
+    [0.5, 0.28, 0.12].forEach((a, k) => { cx.strokeStyle = `rgba(127,211,255,${a})`; cx.stroke(paths[k]); });
+    for (let i = 0; i < N; i++) {
+      const lv = Math.min(10, Math.round(L[i] * 3.4)), s = 1.8 + lv * 0.16;
+      cx.fillStyle = levels[lv];
+      cx.fillRect(X[i] - s / 2, Y[i] - s / 2, s, s);
+    }
+    if (ptr.on) { cx.fillStyle = "#eef7ff"; cx.beginPath(); cx.arc(ptr.x, ptr.y, 4, 0, 6.2832); cx.fill(); }
+    if (!still) requestAnimationFrame(frame);
+  }
+
+  const secs = [...document.querySelectorAll("section[data-state]")];
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { state = e.target.dataset.state; if (still) frame(performance.now()); }
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  secs.forEach((s) => io.observe(s));
+
+  const move = (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = true; if (still) frame(performance.now()); };
+  addEventListener("pointermove", move, { passive: true });
+  addEventListener("pointerdown", move, { passive: true });
+  addEventListener("pointerleave", () => { ptr.on = false; });
+  document.addEventListener("pointerout", (e) => { if (!e.relatedTarget) ptr.on = false; });
+  addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") ptr.on = false; });
+
+  let rt;
+  const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (still) frame(performance.now()); }, 120); });
+  layout();
+  ro.observe(document.documentElement);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { sampleWord(); if (still) frame(performance.now()); });
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
