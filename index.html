@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#040b20;--deep:#061433;--ink:#eef7ff;--soft:#a8c2de;--sky:#7fd3ff;--line:rgba(127,211,255,.22);--head:"Fraunces",Georgia,serif;--body:"Plus Jakarta Sans",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#040b20;--deep:#061433;--ink:#f4f9ff;--soft:#cfe0f2;--sky:#7fd3ff;--line:rgba(127,211,255,.22);--head:"Fraunces",Georgia,serif;--body:"Plus Jakarta Sans",system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
@@ -34,12 +34,13 @@ nav a:hover{color:var(--ink);background:rgba(127,211,255,.1)}
 nav a.go{color:var(--bg);background:var(--sky)}
 nav a.go:hover{background:#b5e6ff;color:var(--bg)}
 section{min-height:100svh;display:grid;align-items:center;padding:96px max(5vw,16px) 64px}
-.txt{max-width:30rem;text-shadow:0 1px 18px var(--bg),0 0 4px var(--bg)}
-h1,h2{font-family:var(--head);font-weight:300;line-height:1.05;margin:0 0 .45em;letter-spacing:-.015em}
+.txt{max-width:32rem;padding:clamp(22px,3vw,34px);border-radius:24px;background:rgba(4,11,32,.74);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.txt p:last-child{margin-bottom:0}
+h1,h2{font-family:var(--head);font-weight:500;line-height:1.05;margin:0 0 .45em;letter-spacing:-.015em}
 h1{font-size:clamp(46px,7.2vw,92px);max-width:8ch}
 h2{font-size:clamp(34px,4.4vw,52px)}
 p{margin:0 0 1em;color:var(--soft)}
-.lead{font-size:clamp(18px,1.6vw,21px);color:#cfe2f5}
+.lead{font-size:clamp(18px,1.6vw,21px);color:#e6f1fc}
 .hint{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--sky);margin-top:.6em}
 .hint i{width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 6px rgba(127,211,255,.18)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4em}
@@ -48,6 +49,11 @@ p{margin:0 0 1em;color:var(--soft)}
 .btn.main:hover{background:#b5e6ff}
 .btn:not(.main):hover{background:rgba(127,211,255,.12)}
 #believe{align-items:end}
+#top{position:relative;overflow:hidden;align-items:center}
+#top .hero-art{position:absolute;right:0;bottom:0;width:min(66%,1200px);height:auto;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+#top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,11,32,.6),rgba(4,11,32,0) 40%);pointer-events:none}
+#top{isolation:isolate}
+#top .txt{background:rgba(4,11,32,.6)}
 .beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:2.2em;max-width:1240px}
 .beliefs div{border-top:1px solid var(--line);padding-top:18px;background:linear-gradient(rgba(4,11,32,.75),rgba(4,11,32,.35));padding-inline:2px}
 .beliefs h3{font:500 clamp(22px,2.2vw,28px)/1.15 var(--head);margin:0 0 .5em}
@@ -76,8 +82,10 @@ section.flow{min-height:0;display:block;padding:clamp(72px,10vw,120px) max(5vw,1
 @media (min-width:801px){section:not(#believe) .txt{margin-right:auto}}
 @media (max-width:800px){
   section{align-items:end;padding-bottom:40px}
-  .txt{background:linear-gradient(rgba(4,11,32,0),rgba(4,11,32,.86) 18%);padding:28px 4px 4px;margin:0 -4px}
-  #top .txt{background:none}
+  .txt{padding:22px;background:rgba(4,11,32,.8)}
+  #top{align-items:start;padding-top:110px}
+  #top .hero-art{left:0;width:100%;height:58%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:none;mask-image:none}
+  #top::after{background:linear-gradient(rgba(4,11,32,.2),rgba(4,11,32,0) 40%)}
   .beliefs{grid-template-columns:minmax(0,1fr)}
   nav a:not(.go){display:none}
 }
@@ -92,6 +100,7 @@ section.flow{min-height:0;display:block;padding:clamp(72px,10vw,120px) max(5vw,1
 </header>
 <main>
   <section id="top" data-state="alone">
+    <img class="hero-art" src="img/hero.svg" alt="" width="1600" height="900">
     <div class="txt">
       <h1>Nothing exists alone.</h1>
       <p class="lead">A business exists because people walk through its door. People come back because someone remembers them. Little Bridge Labs builds the small bridges in between.</p>
