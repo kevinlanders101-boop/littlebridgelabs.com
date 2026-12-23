@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="t"><title id="t">A client books a free time on their phone late at night</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1d47"/><stop offset="1" stop-color="#061433"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7fd3ff" stop-opacity=".45"/><stop offset="1" stop-color="#7fd3ff" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="240" rx="22" fill="url(#sky)"/>
+<g fill="#eef7ff"><circle cx="40" cy="38" r="1.6"/><circle cx="92" cy="22" r="1.2"/><circle cx="130" cy="58" r="1.4"/><circle cx="300" cy="96" r="1.2"/><circle cx="330" cy="40" r="1.6"/><circle cx="62" cy="120" r="1.1"/><circle cx="250" cy="30" r="1.1"/></g>
+<circle cx="300" cy="52" r="20" fill="#eef7ff"/><circle cx="310" cy="45" r="18" fill="#0a1d47"/>
+<path d="M0 190 Q60 168 120 182 T240 176 T360 184 V240 H0Z" fill="#081a3d"/>
+<g fill="#0d2552"><rect x="20" y="150" width="46" height="60" rx="4"/><rect x="74" y="128" width="34" height="82" rx="4"/><rect x="262" y="140" width="40" height="70" rx="4"/><rect x="308" y="160" width="36" height="50" rx="4"/></g>
+<g fill="#7fd3ff" opacity=".7"><rect x="30" y="162" width="8" height="8" rx="1.5"/><rect x="84" y="140" width="7" height="7" rx="1.5"/><rect x="272" y="152" width="8" height="8" rx="1.5"/><rect x="318" y="172" width="7" height="7" rx="1.5"/></g>
+<circle cx="180" cy="122" r="96" fill="url(#glow)"/>
+<rect x="140" y="38" width="80" height="160" rx="14" fill="#0b2150" stroke="#7fd3ff" stroke-width="2.5"/>
+<rect x="148" y="52" width="64" height="132" rx="8" fill="#061433"/>
+<text x="180" y="70" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="9" fill="#a8c2de">11:48 pm</text>
+<g font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="8.5" fill="#a8c2de">
+<rect x="155" y="80" width="50" height="16" rx="5" fill="#0d2552"/><text x="180" y="91" text-anchor="middle">9:30</text>
+<rect x="155" y="101" width="50" height="16" rx="5" fill="#7fd3ff"/><text x="180" y="112" text-anchor="middle" fill="#061433" font-weight="700">10:00 ✓</text>
+<rect x="155" y="122" width="50" height="16" rx="5" fill="#0d2552"/><text x="180" y="133" text-anchor="middle">11:30</text>
+<rect x="155" y="143" width="50" height="16" rx="5" fill="#0d2552"/><text x="180" y="154" text-anchor="middle">2:00</text></g>
+<rect x="155" y="166" width="50" height="12" rx="6" fill="#eef7ff"/>
+<path d="M205 109 C240 100 250 80 268 70" fill="none" stroke="#7fd3ff" stroke-width="1.5" stroke-dasharray="3 4" opacity=".8"/>
+<circle cx="268" cy="70" r="4" fill="#7fd3ff"/>
+</svg>

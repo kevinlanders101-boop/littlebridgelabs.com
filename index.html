@@ -54,6 +54,25 @@ p{margin:0 0 1em;color:var(--soft)}
 .beliefs p{font-size:16px;margin:0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:28px max(5vw,16px) 36px;border-top:1px solid var(--line);background:rgba(4,11,32,.88);color:var(--soft);font-size:15px}
 footer a{color:var(--ink)}
+section.flow{min-height:0;display:block;padding:clamp(72px,10vw,120px) max(5vw,16px);background:linear-gradient(rgba(4,11,32,.55),rgba(4,11,32,.92) 14%,rgba(4,11,32,.92) 86%,rgba(4,11,32,.55))}
+.flow .head{max-width:44rem;margin-bottom:clamp(28px,4vw,48px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin:0 0 14px}
+.scenes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);max-width:1240px}
+.scene img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(127,211,255,.45)}
+.scene h3,.shot figcaption b{font:500 clamp(21px,2vw,26px)/1.15 var(--head);margin:22px 0 .4em;color:var(--ink);display:block}
+.scene p{font-size:16px;margin:0}
+.work{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start;max-width:1240px}
+.shot{margin:0}
+.shot .frame{border-radius:16px;overflow:hidden;background:#0b2150;box-shadow:0 0 0 1px var(--line),0 40px 80px -40px rgba(127,211,255,.55)}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;background:#0b2150}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#284670}
+.shot.phone .frame{border-radius:30px;padding:8px;background:linear-gradient(160deg,rgba(127,211,255,.45),rgba(127,211,255,.08) 45%,rgba(127,211,255,.3))}
+.shot.phone img{border-radius:23px}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:16px;color:var(--soft)}
+.shot figcaption b{font-size:clamp(19px,1.7vw,22px);margin-top:18px}
+.small{font-size:14px;color:#8aa6c6;margin-top:22px}
+@media (max-width:900px){.scenes{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.work .wide{grid-column:1/-1}}
 @media (min-width:801px){section:not(#believe) .txt{margin-right:auto}}
 @media (max-width:800px){
   section{align-items:end;padding-bottom:40px}
@@ -69,7 +88,7 @@ footer a{color:var(--ink)}
 <canvas id="c" aria-hidden="true"></canvas>
 <header>
   <a class="mark" href="#top" aria-label="Little Bridge Labs, back to top"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M5 17 Q17 1 29 17" fill="none" stroke="#7fd3ff" stroke-width="2.4" stroke-linecap="round"/><circle cx="5" cy="17" r="4" fill="#eef7ff"/><circle cx="29" cy="17" r="4" fill="#eef7ff"/></svg>Little Bridge Labs</a>
-  <nav aria-label="Main"><a href="#idea">The idea</a><a href="#believe">What we believe</a><a class="go" href="#slotwise">Slotwise</a></nav>
+  <nav aria-label="Main"><a href="#idea">The idea</a><a href="#mission">What we do</a><a href="#work">Our work</a><a href="#believe">What we believe</a><a class="go" href="#slotwise">Slotwise</a></nav>
 </header>
 <main>
   <section id="top" data-state="alone">
@@ -97,6 +116,19 @@ footer a{color:var(--ink)}
       <p>That is the whole idea behind Little Bridge Labs: software that quietly holds those threads, so the people on both sides can get on with being people.</p>
     </div>
   </section>
+  <section id="mission" class="flow" aria-labelledby="mission-title">
+    <div class="head">
+      <p class="eyebrow">What we're trying to do</p>
+      <h2 id="mission-title">Give small businesses their time back.</h2>
+      <p class="lead">Most appointment businesses in Sri Lanka still run on a notebook and a phone that never stops ringing. Bookings get missed, clients forget, and the owner stays late adding it all up. We build the tools that take that work away.</p>
+    </div>
+    <div class="scenes">
+      <div class="scene"><img src="img/night.svg" width="360" height="240" alt="A client books a free time on their phone late at night"><h3>Booked while you sleep.</h3><p>A client finds a free time at midnight and books it, without a single phone call.</p></div>
+      <div class="scene"><img src="img/reminder.svg" width="360" height="240" alt="A reminder message arrives the day before, and the client confirms"><h3>Nobody forgets.</h3><p>A reminder the day before keeps the chair, the table or the lesson from sitting empty.</p></div>
+      <div class="scene"><img src="img/overview.svg" width="360" height="240" alt="An owner's tablet showing the week's takings in rupees and a quiet day"><h3>The whole picture, in rupees.</h3><p>Takings, regulars and quiet hours on one screen, so decisions take minutes, not evenings.</p></div>
+    </div>
+    <p class="small">Illustrations. The numbers in them are examples.</p>
+  </section>
   <section id="slotwise" data-state="word">
     <div class="txt">
       <h2>Our first bridge is Slotwise.</h2>
@@ -106,6 +138,19 @@ footer a{color:var(--ink)}
         <a class="btn" href="https://wa.me/94774849101?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20Slotwise%20for%20my%20business.">Book a demo on WhatsApp</a>
       </div>
     </div>
+  </section>
+  <section id="work" class="flow" aria-labelledby="work-title">
+    <div class="head">
+      <p class="eyebrow">What we've built so far</p>
+      <h2 id="work-title">Slotwise, up close.</h2>
+      <p class="lead">These are real screens from the Slotwise app, shown with a demo business and made-up clients.</p>
+    </div>
+    <div class="work">
+      <figure class="shot wide"><div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="img/slotwise-calendar.webp" width="1600" height="900" loading="lazy" alt="The Slotwise calendar showing a week of colour-coded bookings for a team"></div><figcaption><b>The calendar.</b>Every booking and every team member, a whole week at a glance.</figcaption></figure>
+      <figure class="shot phone"><div class="frame"><img src="img/slotwise-book1.webp" width="540" height="1052" loading="lazy" alt="A business's booking page on a phone, listing services with prices in rupees"></div><figcaption><b>The booking page.</b>Clients open it from Instagram or WhatsApp and pick a service.</figcaption></figure>
+      <figure class="shot phone"><div class="frame"><img src="img/slotwise-book2.webp" width="540" height="1052" loading="lazy" alt="The next booking step on a phone, where the client can add extras to the same visit"></div><figcaption><b>Extras, added up.</b>Clients add to the same visit and see the price in rupees.</figcaption></figure>
+    </div>
+    <div class="ctas"><a class="btn main" href="https://slotwise.littlebridgelabs.com">Visit Slotwise</a><a class="btn" href="https://wa.me/94774849101?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20Slotwise%20for%20my%20business.">Book a demo on WhatsApp</a></div>
   </section>
   <section id="believe" data-state="together">
     <div>
